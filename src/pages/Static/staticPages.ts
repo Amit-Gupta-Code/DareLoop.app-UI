@@ -244,7 +244,7 @@ export const STATIC_PAGES = {
       {
         heading: "Data that is deleted",
         paragraphs: [
-          "Your account and profile (name, email, username, avatar, bio and social handle), your login credentials and sign-in tokens, the challenges and loop entries you created, proof photos and uploads, AI plans and tasks, workout, nutrition and body metrics records, notifications and device tokens.",
+          "Your account and profile (name, email, username, avatar, bio and social handle), your login credentials and sign-in tokens, the challenges and loop entries you created, proof photos and uploads, AI plans and tasks, notifications and device tokens.",
         ],
       },
       {
@@ -257,7 +257,7 @@ export const STATIC_PAGES = {
       {
         heading: "Delete only some of your data",
         paragraphs: [
-          "To delete specific data without closing your account, such as proof photos, plans or body metrics, email dareloop@zohomail.in and say what you want removed. Many items can also be removed directly in the app.",
+          "To delete specific data without closing your account, such as proof photos or plans, email dareloop@zohomail.in and say what you want removed. Many items can also be removed directly in the app.",
         ],
       },
     ],

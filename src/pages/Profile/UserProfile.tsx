@@ -172,13 +172,6 @@ const UserProfile = () => {
                      <button
                         type="button"
                         className="btn-sleek bg-surface text-text-main border-border-sleek text-xs py-2 px-6 hover:bg-card-bg"
-                        onClick={() => navigate("/wellness")}
-                     >
-                        Wellness
-                     </button>
-                     <button
-                        type="button"
-                        className="btn-sleek bg-surface text-text-main border-border-sleek text-xs py-2 px-6 hover:bg-card-bg"
                         onClick={() => {
                            const handle = authUser?.handle?.replace(/^@/, "") || authUser?.id;
                            const url = `${window.location.origin}/@${handle}`;

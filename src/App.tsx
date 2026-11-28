@@ -28,7 +28,6 @@ const Onboarding = lazy(() => import("./pages/Onboarding"));
 const CreatePlan = lazy(() => import("./pages/Plans/CreatePlan"));
 const PlanDetail = lazy(() => import("./pages/Plans/PlanDetail"));
 const PlanDayView = lazy(() => import("./pages/Plans/PlanDayView"));
-const Wellness = lazy(() => import("./pages/Wellness"));
 
 function RouteTracker() {
   const { pathname } = useLocation();
@@ -79,7 +78,6 @@ function AppShell() {
             <Route path="/plans/create" element={<RequireAuth><CreatePlan /></RequireAuth>} />
             <Route path="/plans/:uuid" element={<RequireAuth><PlanDetail /></RequireAuth>} />
             <Route path="/plans/:uuid/days/:dayNumber" element={<RequireAuth><PlanDayView /></RequireAuth>} />
-            <Route path="/wellness" element={<RequireAuth><Wellness /></RequireAuth>} />
             <Route path="/profile" element={<RequireAuth><UserProfile /></RequireAuth>} />
             <Route path="/profile/edit" element={<RequireAuth><EditProfile /></RequireAuth>} />
             <Route path="/explore" element={<Explore />} />
