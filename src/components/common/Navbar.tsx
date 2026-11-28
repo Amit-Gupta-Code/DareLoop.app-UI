@@ -190,12 +190,6 @@ const Navbar = () => {
               >
                 Wellness
               </Link>
-              <Link
-                to="/my-gym"
-                className="text-[11px] font-bold uppercase tracking-wide text-text-muted hover:text-accent"
-              >
-                My Gym
-              </Link>
               <Link to="/profile/edit" className="text-[11px] font-bold uppercase tracking-wide text-text-muted hover:text-accent">
                 Edit profile
               </Link>
@@ -277,9 +271,6 @@ const Navbar = () => {
                   <>
                     <Link to="/wellness" onClick={closeMobile} className="text-base font-bold hover:text-accent">
                       Wellness
-                    </Link>
-                    <Link to="/my-gym" onClick={closeMobile} className="text-base font-bold hover:text-accent">
-                      My Gym
                     </Link>
                     <Link to="/profile" onClick={closeMobile} className="text-base font-bold hover:text-accent">
                       My profile

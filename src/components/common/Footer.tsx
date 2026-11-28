@@ -8,11 +8,17 @@ import { isAxiosError } from "axios";
 import { DreamDareDone } from "../brand/DreamDareDone";
 import { BRAND_NAME, BRAND_PROMISE } from "../../brand/constants";
 
-const PlayStoreIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
-    <path d="M3.18 23.76c.3.17.64.24.99.2l13.7-11.62L14.4 9l-11.22 14.76zM.54 1.7C.2 2.04 0 2.57 0 3.27v17.46c0 .7.2 1.23.55 1.57l.08.08 9.77-9.77v-.23L.62 1.63l-.08.07zM20.6 10.4l-2.76-1.57-3.27 3.27 3.27 3.27 2.78-1.58c.8-.45.8-1.93-.02-2.39zM4.17.24l13.7 11.62-3.47 3.47L1.14.2C1.64-.1 2.45-.05 4.17.24z" />
+/** Full-colour Google Play mark for the live download button. */
+const GooglePlayColorIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
+    <path fill="#00D7FE" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1z" />
+    <path fill="#FFCE00" d="M16.9 15.7l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z" />
+    <path fill="#FF3A44" d="M17 15.6l-3.4-3.4L3.6 22.2c.4.4 1 .4 1.7.1L17 15.6" />
+    <path fill="#00F076" d="M17 8.9L5.3 2.2c-.7-.4-1.3-.3-1.7.1l10 10L17 8.9z" />
   </svg>
 );
+
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.dareloop.app";
 
 const AppStoreIcon = () => (
   <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
@@ -77,14 +83,27 @@ const AppComingSoonModal = ({ onClose }: { onClose: () => void }) => (
               <Rocket className="w-9 h-9 text-accent" />
             </motion.div>
             <h2 className="text-2xl font-black text-primary tracking-tight mb-2">
-              Launching <span className="text-accent">Soon</span>
+              iOS <span className="text-accent">Coming Soon</span>
             </h2>
             <p className="text-text-muted text-sm font-medium leading-relaxed mb-6 max-w-xs mx-auto">
-              Our mobile app is in the final stages of development. We&apos;re crafting an extraordinary experience for you.
+              The Android app is live on Google Play. The iPhone app is on its way.
             </p>
             <div className="flex gap-3 justify-center mb-6">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-surface border border-accent/40 hover:border-accent transition-colors"
+              >
+                <GooglePlayColorIcon />
+                <div className="text-left">
+                  <p className="text-[9px] text-text-muted font-semibold uppercase tracking-wider leading-none">
+                    Get it on
+                  </p>
+                  <p className="text-xs font-black text-primary leading-tight">Google Play</p>
+                </div>
+              </a>
               {[
-                { Icon: PlayStoreIcon, label: "Google Play" },
                 { Icon: AppStoreIcon, label: "App Store" },
               ].map(({ Icon, label }) => (
                 <div
@@ -296,9 +315,25 @@ const Footer = () => {
                 <div className="space-y-2 pt-1">
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/35">Download App</p>
                   <div className="flex flex-col gap-2">
+                    <motion.a
+                      href={PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Download DareLoop on Google Play"
+                      whileHover={{ scale: 1.02, x: 4 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-accent/30 text-left hover:border-accent/60 hover:bg-accent/10 transition-colors"
+                    >
+                      <GooglePlayColorIcon />
+                      <div>
+                        <p className="text-[9px] text-white/50 font-semibold uppercase tracking-wider leading-none">
+                          GET IT ON
+                        </p>
+                        <p className="text-sm font-black text-white leading-tight">Google Play</p>
+                      </div>
+                    </motion.a>
                     {[
-                      { Icon: PlayStoreIcon, top: "GET IT ON", bottom: "Google Play" },
-                      { Icon: AppStoreIcon, top: "Download on the", bottom: "App Store" },
+                      { Icon: AppStoreIcon, top: "Coming soon on the", bottom: "App Store" },
                     ].map(({ Icon, top, bottom }) => (
                       <motion.button
                         key={bottom}
