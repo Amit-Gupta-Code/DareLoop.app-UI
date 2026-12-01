@@ -90,7 +90,7 @@ const Analytics = () => {
           <p className="text-text-muted text-[17px] font-medium">
             {isAuthenticated
               ? "Your live growth data — challenges, chains, and recursive reach."
-              : "Real-time tracking of your growth loops and recursive reach."}
+              : "Real-time tracking of your growth dares and recursive reach."}
           </p>
         </div>
         <div className="flex gap-4">
@@ -159,7 +159,7 @@ const Analytics = () => {
                 <div className="text-[11px] font-black text-accent">
                   {stat.trend}{" "}
                   <span className="text-text-muted font-bold opacity-60">
-                    {isLive ? "" : "this loop"}
+                    {isLive ? "" : "this dare"}
                   </span>
                 </div>
               </div>
@@ -368,10 +368,10 @@ const Analytics = () => {
               ) : (
                 <>
                   <h2 className="text-3xl lg:text-[42px] font-black leading-tight text-text-main">
-                    Your growth loop <br /> is perfectly tuned.
+                    Your growth dare <br /> is perfectly tuned.
                   </h2>
                   <p className="text-text-muted text-[17px] font-medium leading-relaxed">
-                    Based on your current loop sync, your recursive reach is projected to hit{" "}
+                    Based on your current dare sync, your recursive reach is projected to hit{" "}
                     <span className="text-accent font-black underline decoration-accent/30 underline-offset-4 text-text-main">
                       2.4M
                     </span>{" "}

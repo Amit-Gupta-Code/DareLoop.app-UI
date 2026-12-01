@@ -33,7 +33,7 @@ const WhatsAppIcon = () => (
 );
 
 const PLATFORM_LINKS = [
-  { to: "/explore", label: "Explore Loops" },
+  { to: "/explore", label: "Explore Dares" },
   { to: "/create", label: "Launch Challenge" },
   { to: "/analytics", label: "Network Data" },
   { to: "/profile", label: "My Growth Tree" },
@@ -279,7 +279,7 @@ const Footer = () => {
               </h2>
             </div>
             <p className="text-white/45 text-sm font-medium max-w-sm leading-relaxed">
-              A living network under your feet — links, loops, and next missions in 3D space.
+              A living network under your feet — links, dares, and next missions in 3D space.
             </p>
           </motion.div>
 
@@ -415,7 +415,7 @@ const Footer = () => {
                     if (status !== "idle") setStatus("idle");
                     setFeedback(null);
                   }}
-                  placeholder="Enter email for loop updates"
+                  placeholder="Enter email for dare updates"
                   autoComplete="email"
                   disabled={status === "loading"}
                   className="w-full bg-[#0B1220]/90 border border-white/15 rounded-2xl py-4 pl-5 pr-14 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all placeholder:text-white/25 text-white disabled:opacity-60 shadow-[inset_0_2px_12px_rgba(0,0,0,0.35)]"

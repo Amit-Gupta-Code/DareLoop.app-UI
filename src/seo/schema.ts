@@ -28,7 +28,7 @@ export function webAppSchema() {
     slogan: SITE_SLOGAN,
     url: SITE_URL,
     description:
-      "Dream. Dare. Done. DareLoop turns dreams into daily executable missions with verified loops and community accountability.",
+      "Dream. Dare. Done. DareLoop turns dreams into daily executable missions with verified dares and community accountability.",
     applicationCategory: "LifestyleApplication",
     operatingSystem: "Web",
     inLanguage: "en",

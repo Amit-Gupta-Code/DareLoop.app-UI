@@ -65,11 +65,11 @@ const CreateChallenge = () => {
     const description = formData.description.trim();
 
     if (!title) {
-      nextErrors.title = "Loop name is required.";
+      nextErrors.title = "Dare title is required.";
     } else if (title.length < titleMin) {
-      nextErrors.title = `Loop name must be at least ${titleMin} characters.`;
+      nextErrors.title = `Dare title must be at least ${titleMin} characters.`;
     } else if (title.length > titleMax) {
-      nextErrors.title = `Loop name cannot exceed ${titleMax} characters.`;
+      nextErrors.title = `Dare title cannot exceed ${titleMax} characters.`;
     }
 
     if (!description) {
@@ -95,7 +95,7 @@ const CreateChallenge = () => {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Failed to create loop. Please try again.";
+          ?.message ?? "Failed to create dare. Please try again.";
       setError(msg);
       setLoading(false);
     }
@@ -126,7 +126,7 @@ const CreateChallenge = () => {
           </span>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight">Tell us your dream</h2>
           <p className="text-text-muted text-[15px] md:text-[16px] max-w-xl mx-auto">
-            We'll turn it into today's mission — then launch a loop others can join and complete.
+            We'll turn it into today's mission — then launch a dare others can join and complete.
           </p>
         </div>
 
@@ -147,9 +147,9 @@ const CreateChallenge = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
 
-          {/* Loop Name */}
+          {/* Dare Title */}
           <div className="space-y-2">
-            <label className="stat-label block cursor-default">Loop Name</label>
+            <label className="stat-label block cursor-default">Dare Title</label>
             <input
               maxLength={titleMax}
               className="w-full px-5 py-4 rounded-xl border border-border-sleek bg-surface focus:bg-card-bg focus:outline-none focus:ring-4 focus:ring-accent/5 transition-all font-medium text-[15px]"
@@ -176,7 +176,7 @@ const CreateChallenge = () => {
               maxLength={missionMax}
               rows={4}
               className="w-full px-5 py-4 rounded-xl border border-border-sleek bg-surface focus:bg-card-bg focus:outline-none focus:ring-4 focus:ring-accent/5 transition-all font-medium text-[15px] resize-none"
-              placeholder="Creators stitch your hook, drop the loop link in bio + Stories, and tag 2 people who HAVE to keep it going in 48h. First join gets pinned — mid content not invited, we're chasing FYP energy only."
+              placeholder="Creators stitch your hook, drop the dare link in bio + Stories, and tag 2 people who HAVE to keep it going in 48h. First join gets pinned — mid content not invited, we're chasing FYP energy only."
               value={formData.description}
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })
@@ -201,7 +201,7 @@ const CreateChallenge = () => {
             {loading ? (
               <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-white" />
             ) : (
-              "Deploy Viral Loop"
+              "Deploy Viral Dare"
             )}{" "}
             <ChevronRight className="w-5 h-5 ml-1" />
           </button>

@@ -126,7 +126,7 @@ const UserProfile = () => {
       <>
         <SEOHead
           title={user.name ? `${user.name} (@${authUser?.handle?.replace(/^@/, "") || "user"})` : "My Profile"}
-          description={user.bio || `View ${user.name || "this user"}'s challenge profile on Challenge Loop — completed challenges, streaks, and leaderboard rankings.`}
+          description={user.bio || `View ${user.name || "this user"}'s challenge profile on DareLoop — completed challenges, streaks, and leaderboard rankings.`}
           canonical="/profile"
           noindex={true}
         />
@@ -154,7 +154,7 @@ const UserProfile = () => {
                   <div className="space-y-1">
                      <div className="flex flex-col md:flex-row items-center gap-3">
                         <h1 className="text-3xl md:text-4xl font-black text-text-main">{user.name}</h1>
-                        <span className="badge-green bg-accent text-white shadow-lg shadow-accent/20">Loop Verified</span>
+                        <span className="badge-green bg-accent text-white shadow-lg shadow-accent/20">Dare Verified</span>
                      </div>
                      {user.handle ? (
                         <p className="text-accent font-black tracking-widest text-sm italic">{user.handle}</p>
@@ -205,7 +205,7 @@ const UserProfile = () => {
          {/* Content Tabs */}
          <div className="flex gap-4 border-b border-border-sleek pb-4">
             {[
-               { id: 'joined', label: 'Joined Loops', icon: LinkIcon },
+               { id: 'joined', label: 'Joined Dares', icon: LinkIcon },
                { id: 'created', label: 'My Challenges', icon: Rocket },
                { id: 'analytics', label: 'Performance', icon: BarChart3 },
                { id: 'proofs', label: 'Proof History', icon: ImagePlus },
@@ -229,7 +229,7 @@ const UserProfile = () => {
          <div className="space-y-8">
             {activeTab === 'joined' && (
                joinedLoading ? (
-                  <div className="text-center py-20 text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Loading your loops...</div>
+                  <div className="text-center py-20 text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Loading your dares...</div>
                ) : joinedLoops.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
                      {joinedLoops.map((loop) => (
@@ -238,7 +238,7 @@ const UserProfile = () => {
                               <div className="p-3 bg-accent/10 rounded-xl group-hover:bg-accent group-hover:text-white transition-all">
                                  <Globe className="w-5 h-5" />
                               </div>
-                              <span className="badge-green lowercase text-[10px]">Active Loop</span>
+                              <span className="badge-green lowercase text-[10px]">Active Dare</span>
                            </div>
                            <h3 className="text-lg font-black">{loop.title}</h3>
                            <p className="text-xs text-text-muted font-medium line-clamp-2">{loop.description}</p>
@@ -257,9 +257,9 @@ const UserProfile = () => {
                ) : (
                   <div className="text-center py-20 bg-surface rounded-[32px] border-2 border-dashed border-border-sleek">
                      <LinkIcon className="w-12 h-12 text-text-muted/20 mx-auto mb-4" />
-                     <h3 className="text-xl font-black text-text-muted">No Loops Joined Yet</h3>
-                     <p className="text-sm text-text-muted/60 mb-6">Find a loop and join the chain to see it here.</p>
-                     <Link to="/explore" className="btn-viral inline-flex">Explore Loops</Link>
+                     <h3 className="text-xl font-black text-text-muted">No Dares Joined Yet</h3>
+                     <p className="text-sm text-text-muted/60 mb-6">Find a dare and join the chain to see it here.</p>
+                     <Link to="/explore" className="btn-viral inline-flex">Explore Dares</Link>
                   </div>
                )
             )}
@@ -267,13 +267,13 @@ const UserProfile = () => {
             {activeTab === 'created' && (
                <div className="space-y-6">
                   {createdLoading ? (
-                     <div className="text-center py-20 text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Loading your loops...</div>
+                     <div className="text-center py-20 text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Loading your dares...</div>
                   ) : createdChallenges.length > 0 ? createdChallenges.map((challenge) => (
                      <div
                         key={challenge.id}
                         role={challenge.root_code ? "link" : undefined}
                         tabIndex={challenge.root_code ? 0 : undefined}
-                        aria-label={challenge.root_code ? `Open loop map for ${challenge.title}` : undefined}
+                        aria-label={challenge.root_code ? `Open dare map for ${challenge.title}` : undefined}
                         onClick={() => challenge.root_code && navigate(`/c/${challenge.root_code}`)}
                         onKeyDown={(e) => {
                            if (challenge.root_code && (e.key === "Enter" || e.key === " ")) {
@@ -315,8 +315,8 @@ const UserProfile = () => {
                      <div className="text-center py-20 bg-surface rounded-[32px] border-2 border-dashed border-border-sleek">
                         <Rocket className="w-12 h-12 text-text-muted/20 mx-auto mb-4" />
                         <h3 className="text-xl font-black text-text-muted">No Challenges Created Yet</h3>
-                        <p className="text-sm text-text-muted/60 mb-6">Start your own growth loop and watch it multiply.</p>
-                        <Link to="/create" className="btn-viral inline-flex">Launch New Loop</Link>
+                        <p className="text-sm text-text-muted/60 mb-6">Start your own growth dare and watch it multiply.</p>
+                        <Link to="/create" className="btn-viral inline-flex">Launch New Dare</Link>
                      </div>
                   )}
                </div>
@@ -330,7 +330,7 @@ const UserProfile = () => {
                      <BarChart3 className="w-12 h-12 text-text-muted/20 mx-auto mb-4" />
                      <h3 className="text-xl font-black text-text-muted">No Performance Data Yet</h3>
                      <p className="text-sm text-text-muted/60 mb-6">Create a challenge and start inviting people to unlock analytics.</p>
-                     <Link to="/create" className="btn-viral inline-flex">Launch New Loop</Link>
+                     <Link to="/create" className="btn-viral inline-flex">Launch New Dare</Link>
                   </div>
                ) : (
                   <div className="space-y-8">

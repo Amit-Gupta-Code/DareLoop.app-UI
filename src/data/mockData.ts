@@ -15,9 +15,9 @@ const MOCK_DATA = {
   challenges: [
     {
       id: "1",
-      title: "Creator Growth Loop #1",
+      title: "Creator Growth Dare #1",
       description:
-        "Stop relying on algorithms. Dareloop turns other creators into your distribution engine. Join this loop and grow automatically.",
+        "Stop relying on algorithms. Dareloop turns other creators into your distribution engine. Join this dare and grow automatically.",
       status: "exploding 🔥",
       root_code: "creator-loop-root",
       participantCount: 1284,
@@ -26,7 +26,7 @@ const MOCK_DATA = {
       id: "2",
       title: "Viral Reach 100x",
       description:
-        "Make your content AMIT loop viral. Connect with 500+ creators waiting to pass your content forward.",
+        "Make your content AMIT dare viral. Connect with 500+ creators waiting to pass your content forward.",
       status: "popular",
       root_code: "viral-reach-root",
       participantCount: 856,
@@ -35,7 +35,7 @@ const MOCK_DATA = {
       id: "3",
       title: "Algorithm Rebellion",
       description:
-        "The next creator is waiting. Don't break the loop. Join the movement of creators helping creators.",
+        "The next creator is waiting. Don't break the dare. Join the movement of creators helping creators.",
       status: "trending",
       root_code: "rebellion-root",
       participantCount: 420,
@@ -44,9 +44,9 @@ const MOCK_DATA = {
   chains: {
     "creator-loop-root": {
       id: "c1",
-      challenge_title: "Creator Growth Loop #1",
+      challenge_title: "Creator Growth Dare #1",
       challenge_description:
-        "Stop relying on algorithms. Dareloop turns other creators into your distribution engine. Join this loop and grow automatically.",
+        "Stop relying on algorithms. Dareloop turns other creators into your distribution engine. Join this dare and grow automatically.",
       depth: 427,
       participants: [
         {
@@ -94,7 +94,7 @@ const MOCK_DATA = {
       name: "Alex River",
       handle: "@alex_creatives",
       content:
-        "I joined the Growth Loop #1 when I was stuck at 2k followers. In 3 weeks, the recursive reach pushed me to 25k. This isn't an algorithm, it's a movement.",
+        "I joined the Growth Dare #1 when I was stuck at 2k followers. In 3 weeks, the recursive reach pushed me to 25k. This isn't an algorithm, it's a movement.",
       avatar: "https://picsum.photos/seed/alex/100/100",
       platform: "Twitter",
     },
@@ -121,18 +121,18 @@ const MOCK_DATA = {
     {
       name: "Creator Free",
       price: "$0",
-      description: "Perfect for starting your first loop.",
-      features: ["Join 1 Active Loop", "Basic Analytics", "Public Growth Map"],
+      description: "Perfect for starting your first dare.",
+      features: ["Join 1 Active Dare", "Basic Analytics", "Public Growth Map"],
       buttonText: "Start for Free",
       isPopular: false,
     },
     {
-      name: "Loop Pro",
+      name: "Dare Pro",
       price: "$29",
       period: "/month",
       description: "For creators scaling their reach seriously.",
       features: [
-        "Unlimited Loop Joins",
+        "Unlimited Dare Joins",
         "Advanced Viral Analytics",
         "Priority Chain Placement",
         "Direct Creator Messaging",
@@ -146,7 +146,7 @@ const MOCK_DATA = {
       period: "/month",
       description: "Full control over the distribution engine.",
       features: [
-        "Create Custom Loops",
+        "Create Custom Dares",
         "Network Health API",
         "Custom Brand Links",
         "Full Chain Export",
@@ -172,7 +172,7 @@ const MOCK_DATA = {
         color: "highlight",
       },
       {
-        label: "Active Loops",
+        label: "Active Dares",
         value: "12",
         trend: "Steady",
         icon: Activity,
@@ -195,7 +195,7 @@ const MOCK_DATA = {
       { date: "04/16", reach: 210000 },
     ],
     topLoops: [
-      { name: "Creator Growth Loop #1", reach: "420k", growth: "+150%" },
+      { name: "Creator Growth Dare #1", reach: "420k", growth: "+150%" },
       { name: "Viral Reach 100x", reach: "310k", growth: "+90%" },
       { name: "Algorithm Rebellion", reach: "112k", growth: "+12%" },
     ],

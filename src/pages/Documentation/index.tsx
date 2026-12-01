@@ -15,7 +15,7 @@ import { breadcrumbSchema } from "@/src/seo/schema";
 
 const NAV_SECTIONS = [
   { id: "getting-started", label: "Getting Started",    icon: Rocket    },
-  { id: "loop-system",     label: "The Loop System",    icon: GitBranch  },
+  { id: "loop-system",     label: "The Dare System",    icon: GitBranch  },
   { id: "challenges",      label: "Challenges",         icon: Target     },
   { id: "analytics",       label: "Analytics & Growth", icon: BarChart3  },
   { id: "profiles",        label: "Profiles & Identity",icon: Users      },
@@ -26,20 +26,20 @@ const NAV_SECTIONS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is a Loop?",
-    a: "A Loop is a viral challenge chain. When you start or join a challenge, you receive a unique invite link — your node in the network. Everyone who joins through your link branches from your node and can create their own branches, growing the tree exponentially.",
+    q: "What is a Dare?",
+    a: "A Dare is a viral challenge chain. When you start or join a challenge, you receive a unique invite link — your node in the network. Everyone who joins through your link branches from your node and can create their own branches, growing the tree exponentially.",
   },
   {
     q: "How is depth calculated?",
     a: "Depth is the number of hops between the challenge root and your position. The root creator sits at depth 0. Their direct invitees are depth 1. Invitees of invitees are depth 2, and so on indefinitely.",
   },
   {
-    q: "Do I need an account to join a loop?",
-    a: "No — you can join as a guest with just a handle and platform name. Creating an account unlocks your full loop tree, performance analytics, and a reputation score that persists across all challenges.",
+    q: "Do I need an account to join a dare?",
+    a: "No — you can join as a guest with just a handle and platform name. Creating an account unlocks your full dare tree, performance analytics, and a reputation score that persists across all challenges.",
   },
   {
     q: "How does the Loyalty Index work?",
-    a: "The Loyalty Index measures the percentage of your chain nodes that forwarded the loop to at least one new participant. A score of 100% means every person in your tree kept the chain alive.",
+    a: "The Loyalty Index measures the percentage of your chain nodes that forwarded the dare to at least one new participant. A score of 100% means every person in your tree kept the chain alive.",
   },
   {
     q: "Can I create my own challenges?",
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What drives the Viral Score?",
-    a: "Viral Score is a composite of depth, total reach, daily growth velocity, and Loyalty Index. High-viral loops are featured prominently on the Explore page and can trend platform-wide.",
+    a: "Viral Score is a composite of depth, total reach, daily growth velocity, and Loyalty Index. High-viral dares are featured prominently on the Explore page and can trend platform-wide.",
   },
 ];
 
@@ -142,11 +142,11 @@ function LoopDepthDiagram() {
   return (
     <div className="bg-surface rounded-2xl border border-border-sleek p-5 my-6">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-[10px] font-black uppercase tracking-widest text-text-muted">Loop Depth Visualizer</span>
+        <span className="text-[10px] font-black uppercase tracking-widest text-text-muted">Dare Depth Visualizer</span>
         <span className="badge-green text-[9px]">Interactive</span>
       </div>
 
-      <svg viewBox="0 0 520 222" className="w-full" aria-label="Loop depth tree diagram">
+      <svg viewBox="0 0 520 222" className="w-full" aria-label="Dare depth tree diagram">
         {/* Lines — depth 0 → 1 */}
         <line x1={root.cx} y1={root.cy + 20} x2={d1[0].cx} y2={d1[0].cy - 18} stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.35" strokeDasharray="4 3" />
         <line x1={root.cx} y1={root.cy + 20} x2={d1[1].cx} y2={d1[1].cy - 18} stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.35" strokeDasharray="4 3" />
@@ -240,8 +240,8 @@ const Documentation = () => {
   return (
     <>
       <SEOHead
-        title="Documentation — Challenge Loop Platform Guide"
-        description="Complete guide to Challenge Loop: how loops work, challenge creation, depth analytics, profiles, and the viral growth engine. Start in 60 seconds."
+        title="Documentation — DareLoop Platform Guide"
+        description="Complete guide to DareLoop: how dares work, challenge creation, depth analytics, profiles, and the viral growth engine. Start in 60 seconds."
         canonical="/documentation"
         schema={breadcrumbSchema([
           { name: "Home", url: "/" },
@@ -289,10 +289,10 @@ const Documentation = () => {
 
             <h1 className="text-4xl lg:text-[52px] font-black tracking-tight text-primary leading-[1.05] mb-4">
               Build your first<br />
-              <span className="text-accent">viral loop</span> today.
+              <span className="text-accent">viral dare</span> today.
             </h1>
             <p className="text-text-muted text-[15px] leading-relaxed font-medium max-w-lg mb-8">
-              Everything you need to understand, create, and grow recursive challenge loops.
+              Everything you need to understand, create, and grow recursive challenge dares.
               From a 60-second quick-start to deep-dive analytics.
             </p>
 
@@ -301,7 +301,7 @@ const Documentation = () => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent transition-colors" />
               <input
                 type="search"
-                placeholder="Search docs… e.g. 'how loops work'"
+                placeholder="Search docs… e.g. 'how dares work'"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-surface border border-border-sleek text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all"
@@ -361,7 +361,7 @@ const Documentation = () => {
               <div className="pt-5 mt-3 border-t border-border-sleek space-y-0.5">
                 <p className="text-[10px] font-black uppercase tracking-widest text-text-muted px-2 mb-3">Platform</p>
                 {[
-                  { label: "Explore Loops",    to: "/explore", icon: Globe    },
+                  { label: "Explore Dares",    to: "/explore", icon: Globe    },
                   { label: "Create Challenge", to: "/create",  icon: Rocket   },
                   { label: "My Performance",  to: "/profile", icon: BarChart3 },
                 ].map(({ label, to, icon: Icon }) => (
@@ -386,7 +386,7 @@ const Documentation = () => {
                   Ready to build?
                 </div>
                 <p className="text-[10px] text-text-muted font-medium leading-relaxed">
-                  Start your first loop in under 60 seconds.
+                  Start your first dare in under 60 seconds.
                 </p>
                 <Link
                   to="/create"
@@ -406,7 +406,7 @@ const Documentation = () => {
               <SectionHeader id="getting-started" icon={Rocket}>Getting Started</SectionHeader>
 
               <p className="text-text-muted text-[14px] leading-relaxed font-medium mb-8">
-                Challenge Loop is a recursive viral growth platform. You launch or join challenges, share unique invite links,
+                DareLoop is a recursive viral growth platform. You launch or join challenges, share unique invite links,
                 and watch your network multiply — every node is a real person with their own branch.
               </p>
 
@@ -415,12 +415,12 @@ const Documentation = () => {
                 {[
                   {
                     step: "01", icon: Users, title: "Create Account",
-                    desc: "Sign up with Google in one click. Your profile anchors your loop identity and persists across all challenges.",
+                    desc: "Sign up with Google in one click. Your profile anchors your dare identity and persists across all challenges.",
                     accent: "from-blue-500/10 to-blue-500/5", border: "border-blue-500/20", iconBg: "bg-blue-500/10", iconColor: "text-blue-500",
                   },
                   {
                     step: "02", icon: Target, title: "Start a Challenge",
-                    desc: "Define your loop — a title, description, and your root invite code is auto-generated. You're live instantly.",
+                    desc: "Define your dare — a title, description, and your root invite code is auto-generated. You're live instantly.",
                     accent: "from-accent/10 to-accent/5", border: "border-accent/20", iconBg: "bg-accent/10", iconColor: "text-accent",
                   },
                   {
@@ -450,14 +450,14 @@ const Documentation = () => {
               <Callout type="tip">
                 Already have an account?{" "}
                 <Link to="/create" className="text-accent font-black underline underline-offset-2">Launch a Challenge</Link>
-                {" "}— a loop can be live in under 60 seconds.
+                {" "}— a dare can be live in under 60 seconds.
               </Callout>
 
               {/* API quickstart */}
               <div className="mt-6">
                 <p className="text-[12px] font-black text-text-muted uppercase tracking-widest mb-3">Quick API start</p>
                 <CodeBlock
-                  language="curl · Start a loop"
+                  language="curl · Start a dare"
                   code={`# 1. Create a challenge (requires auth token)
 curl -X POST https://api.challengeloop.co/api/challenges \\
   -H "Authorization: Bearer YOUR_TOKEN" \\
@@ -467,7 +467,7 @@ curl -X POST https://api.challengeloop.co/api/challenges \\
 # Response → your root code
 { "challenge_id": "ch_abc123", "code": "ROOT_CODE" }
 
-# 2. Your shareable loop URL
+# 2. Your shareable dare URL
 https://challengeloop.co/c/ROOT_CODE`}
                 />
               </div>
@@ -475,10 +475,10 @@ https://challengeloop.co/c/ROOT_CODE`}
 
             {/* ─ Loop System ─ */}
             <section id="loop-system" className="scroll-mt-28">
-              <SectionHeader id="loop-system" icon={GitBranch}>The Loop System</SectionHeader>
+              <SectionHeader id="loop-system" icon={GitBranch}>The Dare System</SectionHeader>
 
               <p className="text-text-muted text-[14px] leading-relaxed font-medium mb-6">
-                A Loop is a recursive tree. Every participant gets their own unique invite code — a node in the network.
+                A Dare is a recursive tree. Every participant gets their own unique invite code — a node in the network.
                 When someone joins through your link, they branch from your node and can invite others,
                 creating exponential depth.
               </p>
@@ -490,7 +490,7 @@ https://challengeloop.co/c/ROOT_CODE`}
                   { icon: GitBranch, title: "Depth",         desc: "Hops from the root to your position. Root creator = 0. Their direct invitees = 1. And so on." },
                   { icon: Users,     title: "Reach",         desc: "Total participants across all branches below your node — direct and deeply nested." },
                   { icon: TrendingUp,title: "Viral Score",   desc: "Composite of depth, reach, velocity, and loyalty. Drives Explore page ranking and trending features." },
-                  { icon: Award,     title: "Loyalty Index", desc: "Percentage of your chain nodes that passed the loop to at least one new participant." },
+                  { icon: Award,     title: "Loyalty Index", desc: "Percentage of your chain nodes that passed the dare to at least one new participant." },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-3 p-4 rounded-xl bg-surface border border-border-sleek hover:border-accent/30 transition-colors">
                     <item.icon className="w-4 h-4 text-accent mt-0.5 shrink-0" />
@@ -503,7 +503,7 @@ https://challengeloop.co/c/ROOT_CODE`}
               </div>
 
               <CodeBlock
-                language="GET /api/chains/{code} · Loop detail"
+                language="GET /api/chains/{code} · Dare detail"
                 code={`{
   "challenge_id": "ch_abc123",
   "challenge_title": "30-Day Build Challenge",
@@ -526,8 +526,8 @@ https://challengeloop.co/c/ROOT_CODE`}
               <SectionHeader id="challenges" icon={Target}>Challenges</SectionHeader>
 
               <p className="text-text-muted text-[14px] leading-relaxed font-medium mb-6">
-                Challenges are the root containers for loops. A challenge has a title, description, status,
-                and a root chain — the starting point of the entire loop tree.
+                Challenges are the root containers for dares. A challenge has a title, description, status,
+                and a root chain — the starting point of the entire dare tree.
               </p>
 
               <div className="space-y-4">
@@ -541,7 +541,7 @@ https://challengeloop.co/c/ROOT_CODE`}
                     Navigate to{" "}
                     <Link to="/create" className="text-accent font-bold underline underline-offset-2">Create Challenge</Link>.
                     Enter a title and description. Your root invite code is generated automatically.
-                    Your loop is immediately live at{" "}
+                    Your dare is immediately live at{" "}
                     <code className="bg-surface border border-border-sleek px-1.5 py-0.5 rounded text-[11.5px] font-mono text-accent">/c/YOUR_CODE</code>.
                   </p>
                   <CodeBlock
@@ -632,8 +632,8 @@ Authorization: Bearer {your_token}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                 {[
                   { metric: "Total Reach",   def: "All participants across your challenge trees, direct and indirect",   icon: Users      },
-                  { metric: "Max Depth",     def: "Deepest chain level reached in any of your loops",                   icon: GitBranch  },
-                  { metric: "Loyalty Index", def: "% of nodes that forwarded the loop to ≥ 1 new participant",          icon: Award      },
+                  { metric: "Max Depth",     def: "Deepest chain level reached in any of your dares",                   icon: GitBranch  },
+                  { metric: "Loyalty Index", def: "% of nodes that forwarded the dare to ≥ 1 new participant",          icon: Award      },
                   { metric: "Viral Peak",    def: "The single day with the highest new joins in your history",          icon: TrendingUp },
                 ].map((m) => (
                   <div key={m.metric} className="p-4 rounded-xl bg-surface border border-border-sleek group hover:border-accent/30 transition-colors">
@@ -676,7 +676,7 @@ Authorization: Bearer {your_token}
                 </h3>
                 <div className="space-y-2.5">
                   {[
-                    { n: "01", text: "Share your loop link at the end of a public post or thread — social proof compounds." },
+                    { n: "01", text: "Share your dare link at the end of a public post or thread — social proof compounds." },
                     { n: "02", text: "Tight, specific challenges (not generic ones) recruit within tight communities — better depth, less churn." },
                     { n: "03", text: "Re-share every time someone notable joins — their audience extends your reach without extra effort." },
                     { n: "04", text: "Check your Viral Distribution Map daily. Spikes tell you which channel is working best." },
@@ -695,18 +695,18 @@ Authorization: Bearer {your_token}
               <SectionHeader id="profiles" icon={Users}>Profiles & Identity</SectionHeader>
 
               <p className="text-text-muted text-[14px] leading-relaxed font-medium mb-6">
-                Your profile is your loop identity. It aggregates every challenge you've created or joined,
+                Your profile is your dare identity. It aggregates every challenge you've created or joined,
                 your performance metrics, and your reputation across the entire network.
               </p>
 
               <div className="space-y-2.5 mb-6">
                 {[
                   { field: "Handle",       desc: "Your unique @username. It builds reputation across all challenges — choose carefully." },
-                  { field: "Avatar",       desc: "Google OAuth photo or custom upload. Appears on every node you occupy in every loop tree." },
+                  { field: "Avatar",       desc: "Google OAuth photo or custom upload. Appears on every node you occupy in every dare tree." },
                   { field: "Bio",          desc: "Short description visible to challenge participants who inspect your node." },
-                  { field: "Loop Verified",desc: "Badge awarded after your first loop reaches ≥ 2 depth levels with ≥ 3 participants." },
+                  { field: "Dare Verified",desc: "Badge awarded after your first dare reaches ≥ 2 depth levels with ≥ 3 participants." },
                   { field: "Created",      desc: "Challenges you launched — shown on the 'My Challenges' tab with share controls." },
-                  { field: "Joined",       desc: "Loops you participated in but didn't create — tracked separately on the 'Joined Loops' tab." },
+                  { field: "Joined",       desc: "Dares you participated in but didn't create — tracked separately on the 'Joined Dares' tab." },
                 ].map((item) => (
                   <div key={item.field} className="flex gap-4 p-4 rounded-xl bg-surface border border-border-sleek hover:border-accent/25 transition-colors">
                     <div className="text-[11px] font-black text-accent uppercase tracking-wider w-28 shrink-0 pt-0.5">{item.field}</div>
@@ -781,7 +781,7 @@ Authorization: Bearer {your_token}
                 <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto">
                   <Rocket className="w-5 h-5 text-accent" />
                 </div>
-                <h2 className="text-2xl font-black text-primary">Ready to build your loop?</h2>
+                <h2 className="text-2xl font-black text-primary">Ready to build your dare?</h2>
                 <p className="text-text-muted text-[14px] max-w-md mx-auto leading-relaxed">
                   Everything you need is live. Create your first challenge and share it — your network will grow itself.
                 </p>
@@ -790,7 +790,7 @@ Authorization: Bearer {your_token}
                     Launch a Challenge <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link to="/explore" className="btn-sleek flex items-center gap-2 bg-surface">
-                    Explore Active Loops <Globe className="w-4 h-4" />
+                    Explore Active Dares <Globe className="w-4 h-4" />
                   </Link>
                 </div>
               </div>

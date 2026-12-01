@@ -75,12 +75,12 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
     {/* ── BRAND LOOP ──────────────────────────────── */}
     <div className="space-y-10">
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="badge-green px-4 py-1">THE LOOP</span>
+        <span className="badge-green px-4 py-1">THE DARE</span>
         <h2 className="text-4xl md:text-6xl font-black text-text-main tracking-tighter uppercase italic">
           Three words. <br /><span className="text-accent">One system.</span>
         </h2>
         <p className="text-text-muted text-lg font-medium leading-relaxed">
-          Every category — creators, fitness, coding, startups — runs on the same loop. Name it. Dare it. Done.
+          Every category — creators, fitness, coding, startups — runs on the same dare. Name it. Dare it. Done.
         </p>
       </div>
       <DreamDareDone variant="steps" />
@@ -158,7 +158,7 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
           </h2>
         </div>
         <p className="text-text-muted text-lg max-w-md font-medium leading-relaxed mb-1">
-          This isn't another app. It's a game you enter. AI builds your plan. You earn the first proof. Only then does the viral loop unlock.
+          This isn't another app. It's a game you enter. AI builds your plan. You earn the first proof. Only then does the viral dare unlock.
         </p>
       </div>
 
@@ -237,7 +237,7 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
         <div className="relative z-10 inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-card-bg border border-accent/30 shadow-[0_0_30px_rgba(34,197,94,0.15)]">
           <Unlock className="w-4 h-4 text-accent" />
           <span className="text-[11px] font-black uppercase tracking-[0.18em] text-accent">
-            Gate cleared — Viral Loop Unlocks
+            Gate cleared — Viral Dare Unlocks
           </span>
           <Sparkles className="w-4 h-4 text-accent" />
         </div>
@@ -248,7 +248,7 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-[0.2em] w-fit">
             <Rocket className="w-3.5 h-3.5" />
-            Phase 02 — The Viral Loop
+            Phase 02 — The Viral Dare
           </span>
           <p className="text-sm font-bold text-text-muted uppercase tracking-wider">
             Now your reach starts compounding.
@@ -259,8 +259,8 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
           {[
             {
               num: 3, icon: Rocket, color: "text-accent", bg: "bg-accent/10", border: "border-accent/20",
-              title: "Create or Join a Loop",
-              desc: "You're in. Pick a loop in your niche or launch your own in under 60 seconds.",
+              title: "Create or Join a Dare",
+              desc: "You're in. Pick a dare in your niche or launch your own in under 60 seconds.",
             },
             {
               num: 4, icon: Share2, color: "text-blue-400", bg: "bg-blue-400/10", border: "border-blue-400/20",
@@ -350,7 +350,7 @@ const HowItWorks = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
               Enter the Game <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link to="/explore" className="btn-sleek bg-surface border-border-sleek px-8 py-5 text-base hover:bg-card-bg">
-              Explore Active Loops
+              Explore Active Dares
             </Link>
           </div>
         </div>
@@ -415,7 +415,7 @@ const Landing = () => {
             Start My Dream <Rocket className="w-6 h-6 group-hover:rotate-12 transition-transform" />
           </Link>
           <Link to="/explore" className="btn-sleek bg-surface border-border-sleek px-10 py-6 text-lg hover:bg-card-bg">
-            Explore Active Loops
+            Explore Active Dares
           </Link>
         </motion.div>
       </div>
@@ -449,12 +449,12 @@ const Landing = () => {
     {
       question: "Can I create my own challenge?",
       answer:
-        "Absolutely. Any user can create a public or private loop, invite friends, and track everyone's progress in real time.",
+        "Absolutely. Any user can create a public or private dare, invite friends, and track everyone's progress in real time.",
     },
     {
       question: "How does Dream. Dare. Done. work?",
       answer:
-        "Six levels. First: AI builds your plan and takes control of the path. Second: you submit first public proof (Instagram and more). Only then do the viral loop levels unlock — create/join, share your link, grow your network, and compound reach forever.",
+        "Six levels. First: AI builds your plan and takes control of the path. Second: you submit first public proof (Instagram and more). Only then do the viral dare levels unlock — create/join, share your link, grow your network, and compound reach forever.",
     },
     {
       question: "Is DareLoop available in Australia?",
@@ -587,7 +587,7 @@ const Landing = () => {
             </h2>
           </div>
           <p className="text-text-muted text-lg max-w-md font-medium leading-relaxed mb-1">
-            Dareloop isn't just theory. Thousands of creators are actively scaling their reach through recursive loops right now.
+            Dareloop isn't just theory. Thousands of creators are actively scaling their reach through recursive dares right now.
           </p>
         </div>
 
@@ -635,7 +635,7 @@ const Landing = () => {
             Your dream. <br/> <span className="text-accent underline decoration-white/20">Today's mission.</span>
           </h2>
           <p className="text-white/40 text-lg md:text-xl max-w-xl mx-auto font-medium">
-            Join builders turning dreams into verified daily loops — then compounding the reach.
+            Join builders turning dreams into verified daily dares — then compounding the reach.
           </p>
           <div className="flex justify-center">
             <button onClick={handleActivateLoop} className="btn-viral py-6 px-12 text-xl shadow-2xl hover:scale-105 transition-transform group">

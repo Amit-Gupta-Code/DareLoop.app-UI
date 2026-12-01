@@ -27,7 +27,7 @@ const Explore = () => {
     <>
       <SEOHead
         title="Explore Active Challenges"
-        description="Browse and join active challenges on Challenge Loop. Fitness, productivity, mindfulness, self-improvement, and more. Find your challenge and start your streak today."
+        description="Browse and join active challenges on DareLoop. Fitness, productivity, mindfulness, self-improvement, and more. Find your challenge and start your streak today."
         keywords="explore challenges, active challenges, join challenge, fitness challenge, productivity challenge, habit challenge, 30 day challenge"
         canonical="/explore"
         schema={[

@@ -16,4 +16,4 @@ export const BRAND_PROMISE =
 export const SEO_TAGLINE = "Dream. Dare. Done.";
 
 export const SEO_DEFAULT_DESCRIPTION =
-  "Dream. Dare. Done. DareLoop turns your dream into today's mission — then helps you execute it with verified daily loops.";
+  "Dream. Dare. Done. DareLoop turns your dream into today's mission — then helps you execute it with verified daily dares.";

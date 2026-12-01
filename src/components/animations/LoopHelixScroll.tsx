@@ -29,7 +29,7 @@ const PANELS: Panel[] = [
     word: "Dream",
     hint: "01 — NAME IT",
     title: "Lock the vision",
-    body: "Tell the loop what you want. AI turns fog into a day-by-day mission — you stop inventing the path and start walking it.",
+    body: "Tell the dare what you want. AI turns fog into a day-by-day mission — you stop inventing the path and start walking it.",
     accent: "#22C55E",
     glow: "rgba(34,197,94,0.35)",
     Icon: Brain,
@@ -53,7 +53,7 @@ const PANELS: Panel[] = [
     accent: "#38BDF8",
     glow: "rgba(56,189,248,0.35)",
     Icon: Rocket,
-    cta: { label: "Enter the loop", to: "/signup" },
+    cta: { label: "Enter the dare", to: "/signup" },
   },
 ];
 
@@ -313,7 +313,7 @@ export default function LoopHelixScroll({ isAuthenticated = false }: { isAuthent
       ref={trackRef}
       className="loop-helix-track relative -mx-6 md:-mx-12"
       style={{ height: "320vh" }}
-      aria-label={`${BRAND_NAME} scroll loop experience`}
+      aria-label={`${BRAND_NAME} scroll dare experience`}
     >
       <div
         className="sticky top-0 h-[100svh] overflow-hidden bg-[#020617]"
@@ -334,7 +334,7 @@ export default function LoopHelixScroll({ isAuthenticated = false }: { isAuthent
           style={{ opacity: titleOpacity, y: titleY }}
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent text-[10px] font-black uppercase tracking-[0.25em] mb-5">
-            Scroll the loop
+            Scroll the dare
           </span>
           <h2 className="text-3xl md:text-6xl font-black italic uppercase tracking-tighter text-white leading-[0.9]">
             Step inside the <span className="text-accent">chain.</span>
@@ -387,7 +387,7 @@ export default function LoopHelixScroll({ isAuthenticated = false }: { isAuthent
           style={{ opacity: hudOpacity }}
         >
           <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-2">
-            <span>Loop depth</span>
+            <span>Dare depth</span>
             <span>Dream → Dare → Done</span>
           </div>
           <div className="h-1 rounded-full bg-white/10 overflow-hidden">

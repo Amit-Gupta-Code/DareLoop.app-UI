@@ -10,12 +10,12 @@ export const STATIC_PAGES = {
     badge: "Resources · Docs",
     title: "Documentation",
     lead:
-      "How Loops work, how challenges propagate, and how creators plug into the growth graph. This hub will expand as the product ships.",
+      "How Dares work, how challenges propagate, and how creators plug into the growth graph. This hub will expand as the product ships.",
     sections: [
       {
-        heading: "Loops & depth",
+        heading: "Dares & depth",
         paragraphs: [
-          "A Loop is a branching challenge chain: each join creates a new node with its own invite code. Depth reflects how far the chain has grown from the root challenge.",
+          "A Dare is a branching challenge chain: each join creates a new node with its own invite code. Depth reflects how far the chain has grown from the root challenge.",
           "Use Explore to discover active chains and Challenge pages to join or share your position.",
         ],
       },
@@ -36,9 +36,9 @@ export const STATIC_PAGES = {
       {
         heading: "Challenges & chains",
         paragraphs: [
-          "GET /api/challenges — list active loops.",
+          "GET /api/challenges — list active dares.",
           "POST /api/challenges — create a challenge (authenticated).",
-          "GET /api/chains/{code} — loop detail and participant tree.",
+          "GET /api/chains/{code} — dare detail and participant tree.",
           "POST /api/chains/{code}/join — join with handle and platform.",
         ],
       },
@@ -161,13 +161,13 @@ export const STATIC_PAGES = {
       {
         heading: "Information we collect",
         paragraphs: [
-          "Account details you provide (such as name, email, and social handle), content you submit when joining loops, technical logs (IP, device, browser), and usage analytics to improve the product.",
+          "Account details you provide (such as name, email, and social handle), content you submit when joining dares, technical logs (IP, device, browser), and usage analytics to improve the product.",
         ],
       },
       {
         heading: "How we use data",
         paragraphs: [
-          "To run the service, personalize your profile and loop map, send transactional or product emails when you opt in (e.g. newsletter), secure accounts, and comply with law.",
+          "To run the service, personalize your profile and dare map, send transactional or product emails when you opt in (e.g. newsletter), secure accounts, and comply with law.",
         ],
       },
       {
@@ -208,7 +208,7 @@ export const STATIC_PAGES = {
       {
         heading: "How to report",
         paragraphs: [
-          "In the DareLoop app, use the report option to flag a user, challenge or upload, or email our child safety contact at dareloop@zohomail.in with the subject \"Child Safety\". Include links, usernames or loop codes if you have them.",
+          "In the DareLoop app, use the report option to flag a user, challenge or upload, or email our child safety contact at dareloop@zohomail.in with the subject \"Child Safety\". Include links, usernames or dare codes if you have them.",
           "We review child safety reports as a priority, act on them as quickly as possible, and preserve relevant evidence for law enforcement.",
           "If a child is in immediate danger, contact your local police or emergency services first.",
         ],
@@ -244,13 +244,13 @@ export const STATIC_PAGES = {
       {
         heading: "Data that is deleted",
         paragraphs: [
-          "Your account and profile (name, email, username, avatar, bio and social handle), your login credentials and sign-in tokens, the challenges and loop entries you created, proof photos and uploads, AI plans and tasks, notifications and device tokens.",
+          "Your account and profile (name, email, username, avatar, bio and social handle), your login credentials and sign-in tokens, the challenges and dare entries you created, proof photos and uploads, AI plans and tasks, notifications and device tokens.",
         ],
       },
       {
         heading: "Data that may be kept",
         paragraphs: [
-          "Positions in other people's challenge chains may be kept in anonymized form (with no link to your identity) so their loops stay intact.",
+          "Positions in other people's challenge chains may be kept in anonymized form (with no link to your identity) so their dares stay intact.",
           "Security logs and records we must keep for legal, fraud-prevention or tax reasons may be kept for up to 90 days, or longer only where the law requires it, and are then deleted.",
         ],
       },
@@ -274,9 +274,9 @@ export const STATIC_PAGES = {
         ],
       },
       {
-        heading: "Content & loops",
+        heading: "Content & dares",
         paragraphs: [
-          "You retain rights to content you submit; you grant us a license to host, display, and distribute it as needed to operate loops and sharing features.",
+          "You retain rights to content you submit; you grant us a license to host, display, and distribute it as needed to operate dares and sharing features.",
         ],
       },
       {

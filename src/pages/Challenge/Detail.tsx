@@ -59,7 +59,7 @@ const ChallengeDetail = () => {
 
     getLoopDetail(code)
       .then(setChain)
-      .catch(() => setLoadError("Could not load this loop right now."))
+      .catch(() => setLoadError("Could not load this dare right now."))
       .finally(() => setLoading(false));
   }, [code]);
 
@@ -146,7 +146,7 @@ const ChallengeDetail = () => {
       const result = await joinLoop(code, userData);
       setNextCode(result.code);
     } catch {
-      alert("Unable to join this loop. Please try again.");
+      alert("Unable to join this dare. Please try again.");
     } finally {
       setJoining(false);
     }
@@ -266,7 +266,7 @@ const ChallengeDetail = () => {
           "Challenge link and message copied to your clipboard!",
         );
       } catch {
-        alert("Unable to share loop map right now.");
+        alert("Unable to share dare map right now.");
       }
     } finally {
       setSharing(false);
@@ -303,13 +303,13 @@ const ChallengeDetail = () => {
   if (loading) return (
     <>
       <SEOHead title="Loading Challenge..." noindex={true} />
-      <div className="pt-32 text-center text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Synchronizing loop engine...</div>
+      <div className="pt-32 text-center text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Synchronizing dare engine...</div>
     </>
   );
   if (loadError || !chain) return (
     <>
       <SEOHead title="Challenge Not Found" noindex={true} />
-      <div className="pt-32 text-center text-red-500 font-black uppercase tracking-[0.2em]">{loadError || "Loop not found"}</div>
+      <div className="pt-32 text-center text-red-500 font-black uppercase tracking-[0.2em]">{loadError || "Dare not found"}</div>
     </>
   );
 
@@ -323,8 +323,8 @@ const ChallengeDetail = () => {
             <CheckCircle className="text-white w-10 h-10" />
           </div>
           <div className="space-y-3">
-            <h2 className="text-3xl font-black italic">Loop Connected! 😏</h2>
-            <p className="text-text-muted text-[15px] font-medium">Next creator is waiting... Share your loop link <br />to keep the momentum exploding 🔥</p>
+            <h2 className="text-3xl font-black italic">Dare Connected! 😏</h2>
+            <p className="text-text-muted text-[15px] font-medium">Next creator is waiting... Share your dare link <br />to keep the momentum exploding 🔥</p>
           </div>
 
           <div className="share-link-box font-medium cursor-default border-accent/40 bg-accent/5 font-mono">
@@ -355,7 +355,7 @@ const ChallengeDetail = () => {
     <>
       <SEOHead
         title={chain.challenge_title}
-        description={`${chain.challenge_description || `Join the ${chain.challenge_title} challenge on Challenge Loop.`} ${participantCount} participants. Track your streak and compete on the leaderboard.`}
+        description={`${chain.challenge_description || `Join the ${chain.challenge_title} challenge on DareLoop.`} ${participantCount} participants. Track your streak and compete on the leaderboard.`}
         keywords={`${chain.challenge_title}, challenge tracker, accountability challenge, streak challenge, join challenge`}
         canonical={`/c/${code}`}
         ogType="website"
@@ -390,7 +390,7 @@ const ChallengeDetail = () => {
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="badge-green !bg-white/20 !text-white backdrop-blur-sm">Loop Map ⚡</span>
+              <span className="badge-green !bg-white/20 !text-white backdrop-blur-sm">Dare Map ⚡</span>
               <span className="text-[10px] font-black text-highlight animate-pulse uppercase tracking-widest">Live Pulse</span>
             </div>
             <h1 className="text-2xl md:text-4xl font-black text-white drop-shadow-lg leading-tight max-w-2xl">
@@ -427,7 +427,7 @@ const ChallengeDetail = () => {
           </div>
           <div className="card-sleek bg-surface border-dashed border-border-sleek">
             <div className="stat-label">Viral Trigger</div>
-            <div className="text-sm font-black text-highlight italic leading-tight">"This loop is spreading faster than the algorithm can track"</div>
+            <div className="text-sm font-black text-highlight italic leading-tight">"This dare is spreading faster than the algorithm can track"</div>
           </div>
         </aside>
 
@@ -528,7 +528,7 @@ const ChallengeDetail = () => {
             </div>
             {alreadyInThisLoop && (
               <p className="text-center text-sm font-bold text-accent max-w-md mx-auto">
-                You are already linked in this loop. Share your branch from the map above, or open your loop link from when you joined.
+                You are already linked in this dare. Share your branch from the map above, or open your dare link from when you joined.
               </p>
             )}
             <form onSubmit={handleJoin} className="flex flex-col md:flex-row gap-3">
