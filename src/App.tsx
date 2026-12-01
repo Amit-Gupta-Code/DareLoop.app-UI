@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
@@ -9,6 +9,7 @@ import { useTokenExpiry } from "./utils/jwt";
 import { trackPageView } from "./lib/firebase";
 import { requestNotificationPermission, onForegroundMessage } from "./services/notificationService";
 import { useAuthStore } from "./store/authStore";
+import { HOME_AFTER_LOGIN, PLANS_ENABLED } from "./config/features";
 
 const Signup = lazy(() => import("./pages/Auth/Signup"));
 const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword"));
@@ -74,10 +75,20 @@ function AppShell() {
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/users/:userId" element={<RequireAuth><PublicUserProfile /></RequireAuth>} />
-            <Route path="/onboarding" element={<RequireAuth><Onboarding /></RequireAuth>} />
-            <Route path="/plans/create" element={<RequireAuth><CreatePlan /></RequireAuth>} />
-            <Route path="/plans/:uuid" element={<RequireAuth><PlanDetail /></RequireAuth>} />
-            <Route path="/plans/:uuid/days/:dayNumber" element={<RequireAuth><PlanDayView /></RequireAuth>} />
+            {PLANS_ENABLED ? (
+              <>
+                <Route path="/onboarding" element={<RequireAuth><Onboarding /></RequireAuth>} />
+                <Route path="/plans/create" element={<RequireAuth><CreatePlan /></RequireAuth>} />
+                <Route path="/plans/:uuid" element={<RequireAuth><PlanDetail /></RequireAuth>} />
+                <Route path="/plans/:uuid/days/:dayNumber" element={<RequireAuth><PlanDayView /></RequireAuth>} />
+              </>
+            ) : (
+              <>
+                {/* Plans are hidden for now: old links land on the profile. */}
+                <Route path="/onboarding" element={<Navigate to={HOME_AFTER_LOGIN} replace />} />
+                <Route path="/plans/*" element={<Navigate to={HOME_AFTER_LOGIN} replace />} />
+              </>
+            )}
             <Route path="/profile" element={<RequireAuth><UserProfile /></RequireAuth>} />
             <Route path="/profile/edit" element={<RequireAuth><EditProfile /></RequireAuth>} />
             <Route path="/explore" element={<Explore />} />

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { CheckCircle, Zap, Users, TrendingUp, ArrowRight, ShieldCheck } from "lucide-react";
 import { DreamDareDone } from "@/src/components/brand/DreamDareDone";
 import { BRAND_NAME, ONBOARDING_HOOK, TAGLINE } from "@/src/brand/constants";
+import { postLoginPath } from "@/src/config/features";
 
 const PERKS = [
   { icon: Zap, text: "Turn your dream into today's mission" },
@@ -82,13 +83,13 @@ const Signup = () => {
   const loading = useAuthStore((s) => s.loading);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || "/plans/create";
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname;
   const googleBtnRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isAuthenticated) return;
     const completed = useAuthStore.getState().user?.onboarding_completed;
-    navigate(completed ? from : "/onboarding", { replace: true });
+    navigate(postLoginPath(completed, from), { replace: true });
   }, [isAuthenticated, navigate, from]);
 
   useEffect(() => {
@@ -99,7 +100,7 @@ const Signup = () => {
         const { user, access_token } = res.data.data;
         localStorage.setItem("access_token", access_token);
         setAuth(user);
-        navigate(user?.onboarding_completed ? from : "/onboarding", { replace: true });
+        navigate(postLoginPath(user?.onboarding_completed, from), { replace: true });
       } catch (err) {
         console.error("Google login failed", err);
       } finally {

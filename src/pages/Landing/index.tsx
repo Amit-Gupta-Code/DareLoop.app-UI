@@ -8,6 +8,7 @@ import { webAppSchema, organizationSchema, faqSchema } from "@/src/seo/schema";
 const NetworkChainLoader = lazy(() => import("../../components/common/NetworkChainLoader"));
 const LoopHelixScroll = lazy(() => import("../../components/animations/LoopHelixScroll"));
 import { useAuthStore } from "../../store/authStore";
+import { PLANS_ENABLED } from "../../config/features";
 import { getTrendingSpotlights, type TrendingSpotlight } from "../../services/landingService";
 import { type Platform } from "@/src/utils/helpers";
 import {
@@ -566,10 +567,10 @@ const Landing = () => {
             <div className="absolute bottom-8 left-8">
               <div className="text-2xl font-bold text-primary mb-2">Watch Your Mission Grow</div>
               <Link
-                to={isAuthenticated ? "/plans/create" : "/signup"}
+                to={isAuthenticated ? (PLANS_ENABLED ? "/plans/create" : "/create") : "/signup"}
                 className="text-sm font-semibold text-accent flex items-center gap-1 hover:underline"
               >
-                Start your first plan →
+                {PLANS_ENABLED ? "Start your first plan →" : "Start your first challenge →"}
               </Link>
             </div>
           </div>

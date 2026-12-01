@@ -269,9 +269,22 @@ const UserProfile = () => {
                   {createdLoading ? (
                      <div className="text-center py-20 text-text-muted animate-pulse font-black uppercase tracking-[0.2em]">Loading your loops...</div>
                   ) : createdChallenges.length > 0 ? createdChallenges.map((challenge) => (
-                     <div key={challenge.id} className="card-main flex flex-col md:flex-row justify-between items-center gap-6 group hover:border-highlight transition-all">
+                     <div
+                        key={challenge.id}
+                        role={challenge.root_code ? "link" : undefined}
+                        tabIndex={challenge.root_code ? 0 : undefined}
+                        aria-label={challenge.root_code ? `Open loop map for ${challenge.title}` : undefined}
+                        onClick={() => challenge.root_code && navigate(`/c/${challenge.root_code}`)}
+                        onKeyDown={(e) => {
+                           if (challenge.root_code && (e.key === "Enter" || e.key === " ")) {
+                              e.preventDefault();
+                              navigate(`/c/${challenge.root_code}`);
+                           }
+                        }}
+                        className={`card-main flex flex-col md:flex-row justify-between items-center gap-6 group hover:border-highlight transition-all ${challenge.root_code ? "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" : ""}`}
+                     >
                         <div className="space-y-2 flex-1 min-w-0">
-                           <h3 className="text-xl font-black">{challenge.title}</h3>
+                           <h3 className="text-xl font-black group-hover:text-accent transition-colors">{challenge.title}</h3>
                            <p className="text-sm text-text-muted line-clamp-2">{challenge.description}</p>
                            <div className="flex items-center gap-6 mt-4">
                               <div className="flex items-center gap-2 bg-highlight/5 px-3 py-1 rounded-full border border-highlight/10">
@@ -285,7 +298,12 @@ const UserProfile = () => {
                            </div>
                         </div>
                         <button
-                           onClick={() => challenge.root_code && handleShareLoop(challenge.root_code, challenge.id)}
+                           type="button"
+                           onClick={(e) => {
+                              e.stopPropagation();
+                              if (challenge.root_code) handleShareLoop(challenge.root_code, challenge.id);
+                           }}
+                           onKeyDown={(e) => e.stopPropagation()}
                            disabled={!challenge.root_code}
                            className="btn-sleek btn-secondary px-6 shrink-0 flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
