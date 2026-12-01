@@ -1,4 +1,4 @@
-import API from "../api/client";
+import API, { refreshAccessToken } from "../api/client";
 import { useAuthStore } from "../store/authStore";
 
 export interface AuthUser {
@@ -75,6 +75,6 @@ export const logout = async (): Promise<void> => {
 };
 
 export const refreshToken = async (): Promise<void> => {
-  const { data } = await API.post("/auth/refresh");
-  localStorage.setItem("access_token", data.data.access_token);
+  const token = await refreshAccessToken();
+  if (!token) throw new Error("Session expired");
 };
